@@ -1039,25 +1039,35 @@ def install_app(runner: Optional[Runner] = None) -> Result:
             home = Path.home()
             target_dir = home / ".local" / "share" / APP_ID
             target_dir.mkdir(parents=True, exist_ok=True)
+            def dq(value: str) -> str:  # quoting rules of the .desktop "Exec" key
+                return '"' + re.sub(r'([\\"`$])', r'\\\1', value).replace("%", "%%") + '"'
             if _frozen():
                 src, dst = Path(sys.executable), target_dir / APP_ID
-                exec_line = f'"{dst}"'
+                exec_line = dq(str(dst))
             else:
                 src, dst = Path(__file__).resolve(), target_dir / "vga_helper.py"
-                exec_line = f'"{sys.executable}" "{dst}"'
+                exec_line = dq(sys.executable) + " " + dq(str(dst))
             if src.resolve() != dst.resolve():
                 tmp = dst.with_name(dst.name + ".new")  # copy then swap: works even over an older running copy
+                if tmp.is_symlink() or tmp.exists():
+                    tmp.unlink()  # never write through a pre-existing file or symlink
                 shutil.copy2(src, tmp)
-                os.replace(tmp, dst)
+                os.replace(tmp, dst)  # replaces the directory entry itself, never follows a symlink
             if _frozen():
                 dst.chmod(0o755)
             icon = target_dir / "icon.png"
             try:
                 import base64
-                icon.write_bytes(base64.b64decode(ADAPTER_PNG_B64))
+                icon_tmp = target_dir / "icon.png.new"
+                if icon_tmp.is_symlink() or icon_tmp.exists():
+                    icon_tmp.unlink()
+                icon_tmp.write_bytes(base64.b64decode(ADAPTER_PNG_B64))
+                os.replace(icon_tmp, icon)
                 icon_line = str(icon)
             except (OSError, ValueError):
                 icon_line = "video-display"
+            if any(ch in exec_line + icon_line for ch in "\n\r"):
+                return Result(False, "Install refused: the install path contains a line break.")
             apps = home / ".local" / "share" / "applications"
             apps.mkdir(parents=True, exist_ok=True)
             (apps / f"{APP_ID}.desktop").write_text(
@@ -1069,7 +1079,10 @@ def install_app(runner: Optional[Runner] = None) -> Result:
             bindir = home / ".local" / "bin"
             bindir.mkdir(parents=True, exist_ok=True)
             launcher = bindir / APP_ID
-            launcher.write_text(f"#!/bin/sh\nexec {exec_line} \"$@\"\n", encoding="utf-8")
+            import shlex
+            parts = [str(dst)] if _frozen() else [sys.executable, str(dst)]
+            launcher.write_text("#!/bin/sh\nexec " + " ".join(shlex.quote(x) for x in parts) + ' "$@"\n',
+                                encoding="utf-8")
             launcher.chmod(0o755)
             return Result(True, "Installed. Find 'HDMI to VGA Helper' in your applications menu, "
                                 f"or type '{APP_ID} on' in a terminal.")
