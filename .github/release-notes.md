@@ -1,3 +1,11 @@
+### What's new in 1.0.1
+- The troubleshooting report now shows the answer first, with a scrollbar for the details.
+- Resolutions are shown as plain sizes (e.g. `1366x768`), without internal names.
+- The app-menu shortcut uses the app's own icon and appears only once in the menu.
+- Installing over an older copy is safe; the built-in self-test never writes to your log file.
+
+Tested on real hardware (Ubuntu 24.04, Xorg) with a Dell E2016HV VGA monitor: Extend, Mirror, Monitor only, manual resolution, automatic switch-back and Turn Off.
+
 ## Download the file for your system
 
 | Your system | Download | Works? |

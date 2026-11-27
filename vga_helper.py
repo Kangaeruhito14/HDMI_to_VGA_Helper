@@ -44,7 +44,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 APP_NAME = "HDMI to VGA Helper"
 APP_ID = "hdmi-to-vga-helper"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 REPO_URL = "https://github.com/Kangaeruhito14/HDMI_to_VGA_Helper"
 SAFE_REVERT_SECONDS = 15
 
@@ -102,6 +102,12 @@ class Result:
 
 def valid_resolution(value: str) -> bool:
     return value == "auto" or bool(re.fullmatch(r"\d{3,5}x\d{3,5}", value or ""))
+
+
+def pretty_mode(mode: Optional[str]) -> str:
+    """'1366x768_60' or '1366x768_vgah' → '1366x768' (internal mode names are not for users)."""
+    m = re.match(r"\d+x\d+", mode or "")
+    return m.group(0) if m else "?"
 
 
 def res_key(res: str) -> Tuple[int, int]:
@@ -162,8 +168,13 @@ class Config:
         self.data[key] = value
 
 
+_LOG_ENABLED = True  # the self-test switches this off so simulated actions never reach the real log
+
+
 def log(message: str) -> None:
     """Append to a small log file so problems can be reported later."""
+    if not _LOG_ENABLED:
+        return
     try:
         d = config_dir()
         d.mkdir(parents=True, exist_ok=True)
@@ -443,7 +454,7 @@ class LinuxX11Backend(Backend):
                                 f"A safe resolution ({SAFE_RESOLUTION}) will be used; pick a sharper one from the list."))
 
         if ext.enabled:
-            checks.append(Check("Current state", "info", f"monitor is ON at {ext.current or '?'}"))
+            checks.append(Check("Current state", "info", f"monitor is ON at {pretty_mode(ext.current)}"))
         else:
             checks.append(Check("Current state", "info", "monitor is connected but OFF"))
         return Result(True, f"Ready: external monitor on {ext.name}.", checks)
@@ -579,7 +590,7 @@ class LinuxX11Backend(Backend):
             parts.append(f"Laptop {internal.name}: " + (f"ON {internal.width}x{internal.height}" if internal.enabled else "OFF"))
         if externals:
             for e in externals:
-                parts.append(f"Monitor {e.name}: " + (f"ON {e.current}" if e.enabled else "connected, OFF"))
+                parts.append(f"Monitor {e.name}: " + (f"ON {pretty_mode(e.current)}" if e.enabled else "connected, OFF"))
         else:
             parts.append("Monitor: not connected")
         return "   |   ".join(parts)
@@ -1030,22 +1041,30 @@ def install_app(runner: Optional[Runner] = None) -> Result:
             target_dir.mkdir(parents=True, exist_ok=True)
             if _frozen():
                 src, dst = Path(sys.executable), target_dir / APP_ID
-                if src.resolve() != dst.resolve():
-                    shutil.copy2(src, dst)
-                dst.chmod(0o755)
                 exec_line = f'"{dst}"'
             else:
                 src, dst = Path(__file__).resolve(), target_dir / "vga_helper.py"
-                if src != dst:
-                    shutil.copy2(src, dst)
                 exec_line = f'"{sys.executable}" "{dst}"'
+            if src.resolve() != dst.resolve():
+                tmp = dst.with_name(dst.name + ".new")  # copy then swap: works even over an older running copy
+                shutil.copy2(src, tmp)
+                os.replace(tmp, dst)
+            if _frozen():
+                dst.chmod(0o755)
+            icon = target_dir / "icon.png"
+            try:
+                import base64
+                icon.write_bytes(base64.b64decode(ADAPTER_PNG_B64))
+                icon_line = str(icon)
+            except (OSError, ValueError):
+                icon_line = "video-display"
             apps = home / ".local" / "share" / "applications"
             apps.mkdir(parents=True, exist_ok=True)
             (apps / f"{APP_ID}.desktop").write_text(
                 "[Desktop Entry]\nType=Application\n"
                 f"Name={APP_NAME}\nComment=One-click external monitor setup (HDMI to VGA)\n"
-                f"Exec={exec_line}\nIcon=video-display\nTerminal=false\n"
-                "Categories=Utility;Settings;HardwareSettings;\n"
+                f"Exec={exec_line}\nIcon={icon_line}\nTerminal=false\n"
+                "Categories=Settings;HardwareSettings;\n"
                 "Keywords=vga;hdmi;monitor;display;projector;screen;mirror;extend;\n", encoding="utf-8")
             bindir = home / ".local" / "bin"
             bindir.mkdir(parents=True, exist_ok=True)
@@ -1499,11 +1518,18 @@ def run_gui(backend: Optional[Backend] = None, config: Optional[Config] = None) 
         on_btn.pack(side="left", expand=True, fill="x")
         off_btn.pack(side="left", expand=True, fill="x", padx=(10, 0))
 
-        log_card = card(body)
+        log_card = ttk.Frame(body, style="Card.TFrame", padding=14)
+        log_card.pack(fill="both", expand=True, pady=(0, 12))  # take all remaining height
         ttk.Label(log_card, text="Troubleshooting report", style="Section.TLabel").pack(anchor="w")
-        report = tk.Text(log_card, height=7, wrap="word", relief="flat", bg=COLORS["card"],
-                         fg=COLORS["ink"], font=("TkDefaultFont", 10), highlightthickness=0)
-        report.pack(fill="both", expand=True, pady=(6, 0))
+        text_row = ttk.Frame(log_card, style="Card.TFrame")
+        text_row.pack(fill="both", expand=True, pady=(6, 0))
+        scroll = ttk.Scrollbar(text_row, orient="vertical")
+        report = tk.Text(text_row, height=4, wrap="word", relief="flat", bg=COLORS["card"],
+                         fg=COLORS["ink"], font=("TkDefaultFont", 10), highlightthickness=0,
+                         yscrollcommand=scroll.set)
+        scroll.configure(command=report.yview)
+        scroll.pack(side="right", fill="y")
+        report.pack(side="left", fill="both", expand=True)
         for tag in ("ok", "warn", "fail", "info"):
             report.tag_configure(tag, foreground=COLORS.get(tag, COLORS["muted"]))
         report.tag_configure("bold", font=("TkDefaultFont", 10, "bold"))
@@ -1518,13 +1544,16 @@ def run_gui(backend: Optional[Backend] = None, config: Optional[Config] = None) 
         def write_report(checks: List[Check], message: str = "", ok: Optional[bool] = None):
             report.configure(state="normal")
             report.delete("1.0", "end")
+            if message:  # the answer first, so it is always visible; details follow below
+                tag = "ok" if ok else "fail" if ok is False else "info"
+                report.insert("end", message + "\n", (tag, "bold"))
+                if checks:
+                    report.insert("end", "\n")
             for ch in checks:
                 report.insert("end", f"{ch.symbol} ", ch.status)
                 report.insert("end", f"{ch.title}", "bold")
                 report.insert("end", f" — {ch.detail}\n" if ch.detail else "\n")
-            if message:
-                tag = "ok" if ok else "fail" if ok is False else "info"
-                report.insert("end", ("\n" if checks else "") + message + "\n", (tag, "bold"))
+            report.see("1.0")
             report.configure(state="disabled")
 
         def refresh_status():
@@ -1939,6 +1968,16 @@ class FakeCG:
 
 
 def selftest() -> int:
+    global _LOG_ENABLED
+    previous = _LOG_ENABLED
+    _LOG_ENABLED = False  # simulated actions must never appear in the user's real log
+    try:
+        return _selftest()
+    finally:
+        _LOG_ENABLED = previous
+
+
+def _selftest() -> int:
     results: List[Tuple[str, bool, str]] = []
 
     def check(name: str, cond: bool, detail: str = ""):
@@ -2023,6 +2062,16 @@ def selftest() -> int:
     check("Mirror: scales laptop picture to monitor", r.ok and mir_cmd[mir_cmd.index("--scale-from") + 1] == "1920x1200")
     res = b.resolutions()
     check("Resolution list: includes monitor + common", "1600x900" in res and "1366x768" in res and res == sorted(res, key=res_key, reverse=True))
+
+    # 5b. What the user sees: clean resolution names, no internal suffixes
+    check("Display name: 1366x768_60 shown as 1366x768", pretty_mode("1366x768_60") == "1366x768")
+    check("Display name: missing mode shown as ?", pretty_mode(None) == "?")
+    fx = FakeXrandr(world({"connected": True, "modes": []}))
+    b = LinuxX11Backend(fx)
+    b.apply("extend", "1366x768")
+    st = b.status()
+    check("Status hides internal mode name", "ON 1366x768" in st and "_vgah" not in st, st)
+    check("Self-test never writes the real log", _LOG_ENABLED is False)
 
     # 6. Errors and edge cases
     b = LinuxX11Backend(FakeXrandr(world(), has_xrandr=False))
