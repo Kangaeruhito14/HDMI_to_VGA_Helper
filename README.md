@@ -19,6 +19,8 @@ Plug in your HDMI-to-VGA adapter, press one button, and the app troubleshoots th
 
 **Free · Open source · No administrator password · No internet · No data collected**
 
+🌐 **Website:** [hdmi-to-vga.github.io](https://hdmi-to-vga.github.io/)
+
 </div>
 
 <p align="center">

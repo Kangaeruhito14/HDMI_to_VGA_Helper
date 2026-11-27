@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://kangaeruhito14.github.io/HDMI_to_VGA_Helper/sitemap.xml
