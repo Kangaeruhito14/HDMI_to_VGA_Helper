@@ -1,3 +1,8 @@
+### What's new in 1.0.2
+- New app logo — in the window, the app menu, the Windows/macOS icon and the website.
+- The app now has its own window identity, so the dock shows its logo instead of a generic icon.
+- Safer installer: never writes through symbolic links, and paths with spaces or special characters work in the menu shortcut and terminal command.
+
 ### What's new in 1.0.1
 - The troubleshooting report now shows the answer first, with a scrollbar for the details.
 - Resolutions are shown as plain sizes (e.g. `1366x768`), without internal names.

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/icon.png" alt="HDMI to VGA Helper app icon — HDMI to VGA adapter" width="120">
+<img src="docs/images/icon.png" alt="HDMI to VGA Helper logo: HDMI port converting to VGA port" width="128">
 
 # HDMI to VGA Helper
 
