@@ -58,7 +58,9 @@ h1 { font-size: clamp(28px, 5vw, 42px); line-height:1.15; margin: 0 0 12px; }
 h2 { font-size: 24px; margin: 48px 0 14px; }
 h3 { font-size: 17px; margin: 22px 0 6px; }
 p.lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
-.hero-img { width:100%; border-radius:16px; background:#fff; padding:12px; }
+img { max-width:100%; height:auto; display:block; }
+.hero-img { width:100%; max-width:440px; margin:0 auto; height:auto; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-img { background:#fff; border-radius:16px; padding:18px; } }
 .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; padding:14px 22px; border-radius:10px; }
 .btn:hover { filter:brightness(1.08); }
 .small { color:var(--muted); font-size:14px; }
@@ -72,7 +74,7 @@ th { background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
 .table-wrap { overflow-x:auto; }
 .yes { color:var(--ok); font-weight:700; } .part { color:var(--warn); font-weight:700; } .no { color:var(--no); font-weight:700; }
 .shots { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:16px; }
-.shots img { width:100%; border-radius:12px; border:1px solid var(--line); }
+.shots img { width:100%; height:auto; border-radius:12px; border:1px solid var(--line); }
 ol li { margin: 6px 0; }
 footer { margin-top:56px; color:var(--muted); font-size:14px; }
 code { background: color-mix(in srgb, var(--ink) 8%, transparent); padding: 1px 6px; border-radius: 5px; }
@@ -88,7 +90,7 @@ code { background: color-mix(in srgb, var(--ink) 8%, transparent); padding: 1px 
     <p class="small" id="dl-note">Windows 10/11 · macOS · Linux — no administrator password, no internet, no data collected.</p>
     <p class="links small"><a href="https://github.com/Kangaeruhito14/HDMI_to_VGA_app/releases/latest">All downloads</a><a href="https://github.com/Kangaeruhito14/HDMI_to_VGA_app">Source code</a><a href="#compatibility">Will it work on my computer?</a></p>
   </div>
-  <img class="hero-img" src="images/hdmi-to-vga-adapter.jpg" alt="HDMI to VGA adapter: gold HDMI plug for the laptop and blue VGA port for the monitor" width="1000" height="667">
+  <img class="hero-img" src="images/hdmi-to-vga-adapter.png" alt="HDMI to VGA adapter: gold HDMI plug for the laptop and blue VGA port for the monitor" width="768" height="554" fetchpriority="high">
 </header>
 
 <h2>What it does</h2>
