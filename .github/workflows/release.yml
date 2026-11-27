@@ -106,7 +106,8 @@ jobs:
   release:
     name: Publish release
     needs: [test, build]
-    if: ${{ !cancelled() && needs.test.result == 'success' && startsWith(github.ref, 'refs/tags/v') }}
+    # Fail closed: publish only when every test and every build succeeded.
+    if: ${{ needs.test.result == 'success' && needs.build.result == 'success' && startsWith(github.ref, 'refs/tags/v') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -120,6 +121,10 @@ jobs:
         run: |
           cp vga_helper.py out/
           ls -la out
+          for f in HDMI-to-VGA-Helper-Windows.exe HDMI-to-VGA-Helper-macOS-AppleSilicon.zip \
+                   HDMI-to-VGA-Helper-macOS-Intel.zip HDMI-to-VGA-Helper-Linux-x86_64.tar.gz vga_helper.py; do
+            [ -s "out/$f" ] || { echo "::error::missing release file $f"; exit 1; }
+          done
           gh release create "$GITHUB_REF_NAME" out/* \
             --title "HDMI to VGA Helper $GITHUB_REF_NAME" \
             --notes-file .github/release-notes.md

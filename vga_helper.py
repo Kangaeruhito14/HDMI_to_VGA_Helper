@@ -1679,7 +1679,23 @@ def print_result(r: Result) -> None:
     print(("✔ " if r.ok else "✖ ") + r.message)
 
 
+def safe_console() -> None:
+    """Never crash on ✔ ✖ → when the console uses an old code page (e.g. Windows cp1252)."""
+    for stream in (sys.stdout, sys.stderr):
+        if stream is None or not hasattr(stream, "reconfigure"):
+            continue  # windowed app without a console
+        try:
+            if (stream.encoding or "").lower().replace("-", "") != "utf8":
+                stream.reconfigure(encoding="utf-8", errors="replace")
+        except (ValueError, OSError):
+            try:
+                stream.reconfigure(errors="replace")
+            except Exception:
+                pass
+
+
 def main(argv: Optional[List[str]] = None) -> int:
+    safe_console()
     argv = list(sys.argv[1:] if argv is None else argv)
     if any(a in ("-h", "--help", "help") for a in argv):
         print(HELP)
