@@ -17,4 +17,4 @@
 
 Press **Accept & Continue** (tick **Install** to add it to your Start Menu / apps menu), choose **Monitor only**, **Mirror** or **Extend**, and press **▶ Check & Turn On**. Before unplugging, press **⏏ Turn Off**.
 
-These downloads are built automatically from [`vga_helper.py`](https://github.com/Kangaeruhito14/HDMI_to_VGA_app/blob/main/vga_helper.py) and tested on Windows, macOS and Linux by GitHub Actions.
+These downloads are built automatically from [`vga_helper.py`](https://github.com/Kangaeruhito14/HDMI_to_VGA_Helper/blob/main/vga_helper.py) and tested on Windows, macOS and Linux by GitHub Actions.

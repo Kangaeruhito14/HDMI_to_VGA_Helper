@@ -45,7 +45,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 APP_NAME = "HDMI to VGA Helper"
 APP_ID = "hdmi-to-vga-helper"
 VERSION = "1.0.0"
-REPO_URL = "https://github.com/Kangaeruhito14/HDMI_to_VGA_app"
+REPO_URL = "https://github.com/Kangaeruhito14/HDMI_to_VGA_Helper"
 SAFE_REVERT_SECONDS = 15
 
 MODES = ("monitor", "mirror", "extend")

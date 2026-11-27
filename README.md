@@ -9,12 +9,12 @@
 **No signal? Wrong resolution? Blurry text? Laptop screen won't switch?**
 Plug in your HDMI-to-VGA adapter, press one button, and the app troubleshoots the connection and turns the monitor on.
 
-[![Download for Windows](https://img.shields.io/badge/Download-Windows-1f6feb?style=for-the-badge&logo=windows)](https://github.com/Kangaeruhito14/HDMI_to_VGA_app/releases/latest/download/HDMI-to-VGA-Helper-Windows.exe)
-[![Download for macOS](https://img.shields.io/badge/Download-macOS-1f6feb?style=for-the-badge&logo=apple)](https://github.com/Kangaeruhito14/HDMI_to_VGA_app/releases/latest)
-[![Download for Linux](https://img.shields.io/badge/Download-Linux-1f6feb?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Kangaeruhito14/HDMI_to_VGA_app/releases/latest/download/HDMI-to-VGA-Helper-Linux-x86_64.tar.gz)
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-1f6feb?style=for-the-badge&logo=windows)](https://github.com/Kangaeruhito14/HDMI_to_VGA_Helper/releases/latest/download/HDMI-to-VGA-Helper-Windows.exe)
+[![Download for macOS](https://img.shields.io/badge/Download-macOS-1f6feb?style=for-the-badge&logo=apple)](https://github.com/Kangaeruhito14/HDMI_to_VGA_Helper/releases/latest)
+[![Download for Linux](https://img.shields.io/badge/Download-Linux-1f6feb?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Kangaeruhito14/HDMI_to_VGA_Helper/releases/latest/download/HDMI-to-VGA-Helper-Linux-x86_64.tar.gz)
 
-[![Latest release](https://img.shields.io/github/v/release/Kangaeruhito14/HDMI_to_VGA_app?label=latest)](https://github.com/Kangaeruhito14/HDMI_to_VGA_app/releases/latest)
-[![Build](https://github.com/Kangaeruhito14/HDMI_to_VGA_app/actions/workflows/release.yml/badge.svg)](https://github.com/Kangaeruhito14/HDMI_to_VGA_app/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/Kangaeruhito14/HDMI_to_VGA_Helper?label=latest)](https://github.com/Kangaeruhito14/HDMI_to_VGA_Helper/releases/latest)
+[![Build](https://github.com/Kangaeruhito14/HDMI_to_VGA_Helper/actions/workflows/release.yml/badge.svg)](https://github.com/Kangaeruhito14/HDMI_to_VGA_Helper/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **Free · Open source · No administrator password · No internet · No data collected**
@@ -78,7 +78,7 @@ The app checks this itself too: if something isn't possible on your system, it s
 
 ## Download & install (about one minute)
 
-Pick your system on the **[latest release page](https://github.com/Kangaeruhito14/HDMI_to_VGA_app/releases/latest)**:
+Pick your system on the **[latest release page](https://github.com/Kangaeruhito14/HDMI_to_VGA_Helper/releases/latest)**:
 
 | System | File | How to start |
 |---|---|---|
@@ -184,4 +184,4 @@ Releases are built and tested automatically on Windows, macOS and Linux when a v
 
 <sub>Keywords: HDMI to VGA adapter, HDMI to VGA converter not working, HDMI to VGA no signal, laptop to VGA monitor, connect laptop to projector, external monitor not detected, second monitor setup, duplicate screen, extend display, mirror display, monitor only mode, VGA resolution fix, out of range VGA, EDID missing, xrandr, Windows 11, Windows 10, Ubuntu, Linux Mint, macOS.</sub>
 
-**License:** [MIT](LICENSE) — free for everyone. Issues and ideas are welcome in [Issues](https://github.com/Kangaeruhito14/HDMI_to_VGA_app/issues).
+**License:** [MIT](LICENSE) — free for everyone. Issues and ideas are welcome in [Issues](https://github.com/Kangaeruhito14/HDMI_to_VGA_Helper/issues).
