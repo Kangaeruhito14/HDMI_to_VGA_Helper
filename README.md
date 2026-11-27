@@ -23,11 +23,16 @@ Plug in your HDMI-to-VGA adapter, press one button, and the app troubleshoots th
 
 </div>
 
-<p align="center">
-  <img src="docs/images/screenshot-main.png" alt="HDMI to VGA Helper main window: choose Monitor only, Mirror or Extend, then Check and Turn On" width="420">
-  &nbsp;
-  <img src="docs/images/screenshot-howto.png" alt="How to connect an HDMI to VGA adapter between a laptop and a VGA monitor" width="410">
-</p>
+<table align="center">
+  <tr>
+    <th>Main window</th>
+    <th>Built-in “How to connect” guide</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/screenshot-main.png" alt="HDMI to VGA Helper main window: choose Monitor only, Mirror or Extend, then Check and Turn On" width="400"></td>
+    <td><img src="docs/images/screenshot-howto.png" alt="How to connect an HDMI to VGA adapter between a laptop and a VGA monitor" width="395"></td>
+  </tr>
+</table>
 
 ---
 
