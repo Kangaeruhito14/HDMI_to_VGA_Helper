@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HDMI to VGA Helper – Fix HDMI to VGA Adapter No Signal &amp; Resolution (Windows, Mac, Linux)</title>
+<meta name="description" content="Free one-click app to connect a laptop to a VGA monitor or projector with an HDMI-to-VGA adapter. Fixes no signal, out of range and blurry resolution. Monitor only, Mirror or Extend on Windows 10/11, macOS and Linux.">
+<meta name="keywords" content="HDMI to VGA adapter, HDMI to VGA not working, HDMI to VGA no signal, laptop to VGA monitor, connect laptop to projector, external monitor not detected, mirror display, extend display, VGA resolution fix">
+<link rel="canonical" href="https://kangaeruhito14.github.io/HDMI_to_VGA_app/">
+<link rel="icon" href="images/icon.png">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HDMI to VGA Helper – one-click fix for HDMI-to-VGA adapters">
+<meta property="og:description" content="Connect a laptop to a VGA monitor or projector in one click. Fixes no signal and wrong resolution. Windows, macOS, Linux.">
+<meta property="og:url" content="https://kangaeruhito14.github.io/HDMI_to_VGA_app/">
+<meta property="og:image" content="https://kangaeruhito14.github.io/HDMI_to_VGA_app/images/hdmi-to-vga-adapter.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "HDMI to VGA Helper",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+  "softwareVersion": "1.0.0",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "One-click external monitor setup for HDMI-to-VGA adapters. Troubleshoots the connection, fixes no signal and wrong resolution, and switches between Monitor only, Mirror and Extend.",
+  "downloadUrl": "https://github.com/Kangaeruhito14/HDMI_to_VGA_app/releases/latest",
+  "image": "https://kangaeruhito14.github.io/HDMI_to_VGA_app/images/icon.png",
+  "license": "https://opensource.org/licenses/MIT"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Why does my monitor say No Signal with an HDMI to VGA adapter?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Usually the monitor is on the wrong input (set it to VGA / Analog), the VGA cable is loose, or the laptop has not switched the picture to the adapter. HDMI to VGA Helper checks all three and turns the monitor on with one click."}},
+    {"@type": "Question", "name": "How do I fix Out of Range or blurry text on a VGA monitor?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Cheap HDMI-to-VGA adapters hide the monitor's information (EDID), so the computer guesses a wrong resolution. Choose a safe resolution such as 1024x768 first, then a sharper one like 1366x768 or 1600x900. HDMI to VGA Helper does this automatically."}},
+    {"@type": "Question", "name": "Can I use only the external monitor with the laptop lid open?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes on Windows and Linux: choose Monitor only and the laptop screen turns off while the keyboard keeps working. macOS does not allow this; use Mirror or clamshell mode instead."}},
+    {"@type": "Question", "name": "Which systems does HDMI to VGA Helper support?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Windows 10 and 11 (64-bit), macOS on Apple Silicon and Intel, and Linux x86_64 such as Ubuntu 22.04+, Linux Mint 21+, Debian 12+ and Fedora. Windows 7/8, ChromeOS, Android and iOS are not supported."}}
+  ]
+}
+</script>
+<style>
+:root { --bg:#f6f7fb; --card:#fff; --ink:#1d2433; --muted:#5b6475; --accent:#1f6feb; --line:#dde3ec; --ok:#1a7f37; --warn:#9a6700; --no:#cf222e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1218; --card:#171b23; --ink:#e6e9ef; --muted:#9aa4b5; --line:#2a313d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
+header { display:grid; grid-template-columns: 1fr minmax(0, 360px); gap: 28px; align-items:center; }
+@media (max-width: 760px) { header { grid-template-columns: 1fr; } }
+h1 { font-size: clamp(28px, 5vw, 42px); line-height:1.15; margin: 0 0 12px; }
+h2 { font-size: 24px; margin: 48px 0 14px; }
+h3 { font-size: 17px; margin: 22px 0 6px; }
+p.lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+.hero-img { width:100%; border-radius:16px; background:#fff; padding:12px; }
+.btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; padding:14px 22px; border-radius:10px; }
+.btn:hover { filter:brightness(1.08); }
+.small { color:var(--muted); font-size:14px; }
+.links a { color: var(--accent); margin-right: 14px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+.card b { display:block; margin-bottom:4px; }
+table { width:100%; border-collapse: collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:15px; }
+th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
+.table-wrap { overflow-x:auto; }
+.yes { color:var(--ok); font-weight:700; } .part { color:var(--warn); font-weight:700; } .no { color:var(--no); font-weight:700; }
+.shots { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:16px; }
+.shots img { width:100%; border-radius:12px; border:1px solid var(--line); }
+ol li { margin: 6px 0; }
+footer { margin-top:56px; color:var(--muted); font-size:14px; }
+code { background: color-mix(in srgb, var(--ink) 8%, transparent); padding: 1px 6px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>HDMI to VGA Helper</h1>
+    <p class="lead">One-click fix for HDMI-to-VGA adapters. Connect your laptop to a VGA monitor or projector — the app troubleshoots the connection, fixes <strong>no signal</strong> and <strong>wrong resolution</strong>, and turns the monitor on.</p>
+    <p><a id="dl" class="btn" href="https://github.com/Kangaeruhito14/HDMI_to_VGA_app/releases/latest">Download (free)</a></p>
+    <p class="small" id="dl-note">Windows 10/11 · macOS · Linux — no administrator password, no internet, no data collected.</p>
+    <p class="links small"><a href="https://github.com/Kangaeruhito14/HDMI_to_VGA_app/releases/latest">All downloads</a><a href="https://github.com/Kangaeruhito14/HDMI_to_VGA_app">Source code</a><a href="#compatibility">Will it work on my computer?</a></p>
+  </div>
+  <img class="hero-img" src="images/hdmi-to-vga-adapter.jpg" alt="HDMI to VGA adapter: gold HDMI plug for the laptop and blue VGA port for the monitor" width="1000" height="667">
+</header>
+
+<h2>What it does</h2>
+<div class="grid">
+  <div class="card"><b>▶ Check &amp; Turn On</b>Checks the adapter, cable and monitor, explains problems in plain words, then switches the picture to the monitor.</div>
+  <div class="card"><b>🖥 Monitor only, Mirror or Extend</b>Use the monitor alone, duplicate the laptop screen, or get two separate screens.</div>
+  <div class="card"><b>🔧 Fixes no signal &amp; resolution</b>Works even when a cheap adapter hides the monitor's information (EDID). Pick 1366×768, 1600×900, 1920×1080…</div>
+  <div class="card"><b>⏏ Safe to unplug</b>Turn Off brings the laptop screen back before you pull the cable.</div>
+  <div class="card"><b>🛟 Undoes itself</b>Can't see the picture? It switches back automatically after 15 seconds.</div>
+  <div class="card"><b>📖 Picture guide</b>Built-in “How to connect” shows which end goes where.</div>
+</div>
+
+<h2>Screenshots</h2>
+<div class="shots">
+  <img src="images/screenshot-main.png" alt="HDMI to VGA Helper main window with Monitor only, Mirror and Extend modes" loading="lazy" width="628" height="746">
+  <img src="images/screenshot-howto.png" alt="How to connect a laptop to a VGA monitor with an HDMI to VGA adapter" loading="lazy" width="620" height="738">
+</div>
+
+<h2 id="compatibility">Will it work on my computer?</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Your system</th><th>Works?</th><th>Download</th></tr>
+  <tr><td>Windows 11 / Windows 10 (64-bit)</td><td class="yes">Yes — everything</td><td>HDMI-to-VGA-Helper-Windows.exe</td></tr>
+  <tr><td>Windows 11 on ARM</td><td class="part">Should work (x64 emulation, not tested)</td><td>HDMI-to-VGA-Helper-Windows.exe</td></tr>
+  <tr><td>Mac with Apple M1 / M2 / M3 / M4</td><td class="yes">Yes — Mirror &amp; Extend</td><td>…-macOS-AppleSilicon.zip</td></tr>
+  <tr><td>Mac with Intel processor</td><td class="yes">Yes — Mirror &amp; Extend</td><td>…-macOS-Intel.zip</td></tr>
+  <tr><td>Ubuntu 22.04+, Mint 21+, Debian 12+, Fedora 36+ (Xorg)</td><td class="yes">Yes — everything</td><td>…-Linux-x86_64.tar.gz</td></tr>
+  <tr><td>Same Linux distros on Wayland</td><td class="part">Partly — troubleshooting yes, switch modes with Super + P</td><td>…-Linux-x86_64.tar.gz</td></tr>
+  <tr><td>Raspberry Pi / ARM Linux, older Linux</td><td class="part">With Python 3.8+</td><td>vga_helper.py</td></tr>
+  <tr><td>Windows 7 / 8 / 8.1, 32-bit Windows</td><td class="no">No</td><td>—</td></tr>
+  <tr><td>Chromebook, Android, iPhone / iPad</td><td class="no">No</td><td>—</td></tr>
+</table>
+</div>
+<p class="small">macOS doesn't allow apps to turn off the built-in screen, so “Monitor only” is not available on a Mac. On Linux Wayland, the desktop controls screens; log in with “Ubuntu on Xorg” for one-click control.</p>
+
+<h2>How to use</h2>
+<ol>
+  <li>Plug the adapter's HDMI end into the laptop and the VGA cable into the monitor. Set the monitor's input to <strong>VGA / Analog</strong>.</li>
+  <li>Download the file for your system and double-click it. Press <strong>Accept &amp; Continue</strong> (tick <em>Install</em> to add it to your Start Menu or apps menu).</li>
+  <li>Choose <strong>Monitor only</strong>, <strong>Mirror</strong> or <strong>Extend</strong>, then press <strong>▶ Check &amp; Turn On</strong>.</li>
+  <li>Text blurry? Pick a higher resolution and press the button again.</li>
+  <li>Before unplugging, press <strong>⏏ Turn Off (safe to unplug)</strong>.</li>
+</ol>
+<p class="small">First start: Windows may say “Windows protected your PC” → <em>More info → Run anyway</em>. macOS may block an app from an unidentified developer → right-click → <em>Open</em>. On Linux, allow the file to run as a program in its Properties if double-click does nothing.</p>
+
+<h2>HDMI to VGA adapter not working? Common fixes</h2>
+<h3>Why does my monitor say “No Signal” with an HDMI to VGA adapter?</h3>
+<p>The monitor is usually on the wrong input (set it to VGA / Analog / D-Sub), the VGA cable is loose, or the laptop has not switched the picture to the adapter yet. The app checks all of these and turns the monitor on.</p>
+<h3>The monitor shows “Out of Range” or “Input not supported”</h3>
+<p>The adapter didn't pass the monitor's information (EDID), so the computer picked a resolution the monitor can't show. Use <em>auto</em> (1024×768 @ 60 Hz, accepted by every VGA monitor), then try a sharper one.</p>
+<h3>Text is blurry or too big on the VGA monitor</h3>
+<p>Choose the monitor's native resolution — most 18.5–20″ VGA monitors are 1366×768 or 1600×900; 21–24″ are often 1920×1080. Press the monitor's <em>Auto Adjust</em> button to sharpen a VGA picture.</p>
+<h3>The picture flickers or goes black</h3>
+<p>Re-seat the adapter, use a shorter VGA cable, and connect the adapter's micro-USB power cable if it has one.</p>
+
+<footer>
+  HDMI to VGA Helper is free and open source (MIT License). Source code: <a href="https://github.com/Kangaeruhito14/HDMI_to_VGA_app">github.com/Kangaeruhito14/HDMI_to_VGA_app</a>.
+</footer>
+</main>
+<script>
+(function () {
+  var base = "https://github.com/Kangaeruhito14/HDMI_to_VGA_app/releases/latest/download/";
+  var ua = navigator.userAgent || "", a = document.getElementById("dl"), n = document.getElementById("dl-note");
+  if (/Android|iPhone|iPad|iPod|CrOS/i.test(ua)) {
+    a.textContent = "See downloads"; n.textContent = "This device isn't supported — open this page on a Windows, Mac or Linux computer.";
+  } else if (/Windows/i.test(ua)) {
+    a.href = base + "HDMI-to-VGA-Helper-Windows.exe"; a.textContent = "Download for Windows";
+  } else if (/Macintosh|Mac OS X/i.test(ua)) {
+    a.textContent = "Download for Mac"; n.textContent = "Choose Apple Silicon (M1–M4) or Intel on the downloads page.";
+  } else if (/Linux/i.test(ua)) {
+    a.href = base + "HDMI-to-VGA-Helper-Linux-x86_64.tar.gz"; a.textContent = "Download for Linux";
+  }
+})();
+</script>
+</body>
+</html>

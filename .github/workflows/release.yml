@@ -1,0 +1,125 @@
+name: Build & Release
+
+# Push a tag like v1.0.0 to build all downloads and publish a release.
+# "Run workflow" (manual) builds and tests everything without publishing.
+on:
+  push:
+    tags: ["v*"]
+    branches: [main]
+    paths: ["vga_helper.py", ".github/workflows/release.yml"]
+  pull_request:
+    paths: ["vga_helper.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, python: "3.8" }
+          - { os: ubuntu-22.04, python: "3.12" }
+          - { os: windows-latest, python: "3.12" }
+          - { os: macos-latest, python: "3.12" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Built-in self-test (all scenarios)
+        run: python vga_helper.py --selftest
+      - name: Real display API on this OS must not crash (CI machines have no monitor attached)
+        shell: bash
+        run: |
+          for cmd in status check off; do
+            out="$(python vga_helper.py $cmd 2>&1 || true)"
+            echo "--- $cmd ---"; echo "$out"
+            if echo "$out" | grep -q "Traceback"; then echo "::error::'$cmd' crashed"; exit 1; fi
+          done
+
+  build:
+    name: Build ${{ matrix.asset }}
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, asset: HDMI-to-VGA-Helper-Windows.exe }
+          - { os: macos-latest, asset: HDMI-to-VGA-Helper-macOS-AppleSilicon.zip }
+          - { os: macos-15-intel, asset: HDMI-to-VGA-Helper-macOS-Intel.zip }
+          - { os: ubuntu-22.04, asset: HDMI-to-VGA-Helper-Linux-x86_64.tar.gz }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+
+      # ---------- Windows ----------
+      - if: runner.os == 'Windows'
+        uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - if: runner.os == 'Windows'
+        name: Build .exe
+        shell: pwsh
+        run: |
+          python -c "import tkinter"
+          python -m pip install --upgrade pip pyinstaller pillow
+          pyinstaller --noconfirm --onefile --windowed --name HDMI-to-VGA-Helper --icon docs/images/icon.png vga_helper.py
+          Move-Item dist/HDMI-to-VGA-Helper.exe ${{ matrix.asset }}
+          $p = Start-Process -FilePath ".\${{ matrix.asset }}" -ArgumentList "--selftest" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Write-Error "packaged self-test failed ($($p.ExitCode))"; exit 1 }
+
+      # ---------- macOS ----------
+      - if: runner.os == 'macOS'
+        uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - if: runner.os == 'macOS'
+        name: Build .app
+        run: |
+          python -c "import tkinter"
+          python -m pip install --upgrade pip pyinstaller pillow
+          pyinstaller --noconfirm --windowed --name "HDMI to VGA Helper" --icon docs/images/icon.png \
+            --osx-bundle-identifier io.github.kangaeruhito14.hdmitovgahelper vga_helper.py
+          "dist/HDMI to VGA Helper.app/Contents/MacOS/HDMI to VGA Helper" --selftest
+          ditto -c -k --keepParent "dist/HDMI to VGA Helper.app" "${{ matrix.asset }}"
+
+      # ---------- Linux (built on Ubuntu 22.04 so it also runs on newer distros) ----------
+      - if: runner.os == 'Linux'
+        name: Build Linux app
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q python3-tk python3-pip
+          python3 -m pip install --upgrade pip pyinstaller pillow
+          python3 -m PyInstaller --noconfirm --onefile --windowed --name HDMI-to-VGA-Helper \
+            --icon docs/images/icon.png vga_helper.py
+          ./dist/HDMI-to-VGA-Helper --selftest
+          tar -C dist -czf "${{ matrix.asset }}" HDMI-to-VGA-Helper
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    needs: [test, build]
+    if: ${{ !cancelled() && needs.test.result == 'success' && startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp vga_helper.py out/
+          ls -la out
+          gh release create "$GITHUB_REF_NAME" out/* \
+            --title "HDMI to VGA Helper $GITHUB_REF_NAME" \
+            --notes-file .github/release-notes.md
